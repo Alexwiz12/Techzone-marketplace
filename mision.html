@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Misión | TechZone Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>TECHZONE <small>Marketplace</small></span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="mision.html">Misión</a>
+            <a href="vision.html">Visión</a>
+            <a href="calidad.html">Calidad</a>
+            <a href="tienda.html">Tienda</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacto.html">Contacto</a>
+            <button id="cartBtnNavbar" style="background:none; border:none; color:var(--texto-blanco); position:relative; cursor:pointer; font-size:1.2rem; margin-left:10px;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount" style="position:absolute; top:-10px; right:-10px; background:#ef4444; color:white; font-size:0.7rem; padding:2px 6px; border-radius:50%; font-weight:700;">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="contenido-institucional">
+        <h2>Nuestra Misión</h2>
+        <p>Proveer soluciones tecnológicas e infraestructura de cómputo de vanguardia a profesionales, gamers y empresas, a través de una plataforma e-commerce de alto rendimiento.</p>
+        <p>Buscamos superar las expectativas de nuestros clientes mediante una curaduría estricta de productos oficiales, facilitando la escalabilidad de sus setups e impulsando la productividad digital del país.</p>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 TechZone Marketplace. Proyecto académico integrado bajo metodología Scrum.</p>
+    </footer>
+    <script src="script.js"></script>
+    <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3><i class="fa-solid fa-basket-shopping"></i> Tu Carrito</h3>
+                <button id="closeCartModal">&times;</button>
+            </div>
+            <div class="cart-modal-body" id="cartModalBody">
+                <p style="color:var(--texto-mutado); text-align:center;">Tu carrito está vacío.</p>
+            </div>
+            <div class="cart-modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700;">
+                    <span>Total:</span>
+                    <span id="cartTotal" class="precio">$0.00</span>
+                </div>
+                <button class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;" onclick="simularPago()">
+                    Proceder al Pago <i class="fa-solid fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

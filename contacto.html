@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y Ubicación | TechZone Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>TECHZONE <small>Marketplace</small></span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="mision.html">Misión</a>
+            <a href="vision.html">Visión</a>
+            <a href="calidad.html">Calidad</a>
+            <a href="tienda.html">Tienda</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacto.html">Contacto</a>
+            <button id="cartBtnNavbar" style="background:none; border:none; color:var(--texto-blanco); position:relative; cursor:pointer; font-size:1.2rem; margin-left:10px;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount" style="position:absolute; top:-10px; right:-10px; background:#ef4444; color:white; font-size:0.7rem; padding:2px 6px; border-radius:50%; font-weight:700;">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+        <h2 style="text-align: center; font-size: 2.2rem; margin-bottom: 10px;">Ponte en Contacto</h2>
+        <p style="text-align: center; color: var(--texto-mutado); margin-bottom: 40px;">¿Tienes dudas sobre compatibilidad de hardware o garantías? Nuestro equipo Scrum te responderá de inmediato.</p>
+        
+        <div class="contacto-wrapper">
+            <form class="form-contacto" id="formContactoElement" onsubmit="enviarContacto(event)">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" placeholder="Ej. Carlos Mendoza" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico:</label>
+                    <input type="email" id="correo" placeholder="carlos.dev@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje">Mensaje o Solicitud de Cotización:</label>
+                    <textarea id="mensaje" placeholder="Escribe aquí los componentes técnicos o periféricos que te interesan..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="border: none; width: 100%; justify-content: center; cursor: pointer;">
+                    Enviar Mensaje <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <div class="mapa-container">
+                <h3 style="margin-bottom: 15px;"><i class="fa-solid fa-location-dot" style="color: var(--accent);"></i> Oficinas Centrales</h3>
+                <p style="color: var(--texto-mutado); margin-bottom: 20px; font-size: 0.95rem;">
+                    Av. de la Innovación Tecnológica, No. 1024,<br>
+                    Col. Silicon Valley Latino, Guadalajara, Jalisco, México.
+                </p>
+                
+                <div class="mapa-fake">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <h4 style="color: white; margin-bottom: 5px;">📍 Vista Satelital de TechZone</h4>
+                    <p style="font-size: 0.85rem;">Módulo Georreferencial (Modo Prototipo MVP)</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-button" id="chatBtn">
+            <i class="fa-solid fa-comments"></i> <span>¿Ayuda?</span>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>Soporte TechZone</h4>
+                <button id="closeChat">&times;</button>
+            </div>
+            <div class="chat-body">
+                <p class="msg-bot">🤖 ¡Hola! ¿Tienes alguna duda con el formulario de contacto?</p>
+            </div>
+            <div class="chat-footer">
+                <input type="text" placeholder="Escribe un mensaje..." disabled>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://whatsapp.com" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 TechZone Marketplace. Proyecto académico integrado bajo metodología Scrum.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3><i class="fa-solid fa-basket-shopping"></i> Tu Carrito</h3>
+                <button id="closeCartModal">&times;</button>
+            </div>
+            <div class="cart-modal-body" id="cartModalBody">
+                <p style="color:var(--texto-mutado); text-align:center;">Tu carrito está vacío.</p>
+            </div>
+            <div class="cart-modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700;">
+                    <span>Total:</span>
+                    <span id="cartTotal" class="precio">$0.00</span>
+                </div>
+                <button class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;" onclick="simularPago()">
+                    Proceder al Pago <i class="fa-solid fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

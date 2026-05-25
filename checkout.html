@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasarela de Pago Segura | TechZone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la vista de Checkout sin romper el style.css global */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .checkout-box {
+            background-color: var(--bg-secundario);
+            border: 1px solid var(--borde);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        .tabs-metodos {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--borde);
+            padding-bottom: 15px;
+        }
+        .tab-btn {
+            flex: 1;
+            background: var(--bg-principal);
+            border: 1px solid var(--borde);
+            color: var(--texto-mutado);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--texto-blanco);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        .form-metodo {
+            display: none;
+        }
+        .form-metodo.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        .row-doble {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .resumen-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--texto-mutado);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .checkout-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>TECHZONE <small>Marketplace</small></span>
+        </div>
+        <nav class="nav-menu">
+            <a href="tienda.html"><i class="fa-solid fa-arrow-left"></i> Volver a la Tienda</a>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+        
+        <section class="checkout-box">
+            <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i> Pago Seguro SSL</h2>
+            
+            <div class="tabs-metodos">
+                <button class="tab-btn active" onclick="cambiarMetodo('tarjeta')">
+                    <i class="fa-solid fa-credit-card"></i> Tarjeta
+                </button>
+                <button class="tab-btn" onclick="cambiarMetodo('crypto')">
+                    <i class="fa-brands fa-bitcoin"></i> Cripto
+                </button>
+            </div>
+
+            <form id="form-tarjeta" class="form-metodo active" onsubmit="procesarPagoFinal(event)">
+                <div class="form-group">
+                    <label>Nombre en la Tarjeta</label>
+                    <input type="text" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div class="form-group">
+                    <label>Número de Tarjeta</label>
+                    <div style="position:relative;">
+                        <input type="text" maxlength="19" placeholder="4556 7812 3456 7890" style="padding-left:40px;" required>
+                        <i class="fa-solid fa-credit-card" style="position:absolute; left:15px; top:15px; color:var(--texto-mutado);"></i>
+                    </div>
+                </div>
+                <div class="row-doble">
+                    <div class="form-group">
+                        <label>Vencimiento</label>
+                        <input type="text" maxlength="5" placeholder="MM/AA" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVC / CVV</label>
+                        <input type="password" maxlength="4" placeholder="123" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; justify-content:center; border:none; margin-top:15px; cursor:pointer;">
+                    Confirmar Pago con Tarjeta
+                </button>
+            </form>
+
+            <div id="form-crypto" class="form-metodo">
+                <p style="color:var(--texto-mutado); margin-bottom: 15px; font-size:0.95rem;">
+                    Transfiere el equivalente exacto a nuestra billetera corporativa multifirma. El sistema verificará el hash en la blockchain automáticamente.
+                </p>
+                <div class="form-group">
+                    <label>Selecciona Moneda</label>
+                    <select style="width:100%; padding:12px; background-color:var(--bg-principal); border:1px solid var(--borde); color:white; border-radius:6px;">
+                        <option>Bitcoin (BTC) - Network: Native SegWit</option>
+                        <option>Ethereum (ETH) - Network: ERC-20</option>
+                        <option>Tether (USDT) - Network: TRC-20</option>
+                    </select>
+                </div>
+                <div class="form-group" style="background:var(--bg-principal); padding:15px; border-radius:6px; border:1px dashed var(--borde); text-align:center;">
+                    <label style="display:block; margin-bottom:10px; font-weight:600;">Dirección de Billetera Oficial TechZone</label>
+                    <code style="color:var(--accent); font-size:0.9rem; word-break:break-all;">0x71C7656EC7ab88b098defB751B7401B5f6d1476B</code>
+                </div>
+                <button onclick="procesarPagoFinalCrypto()" class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;">
+                    Verificar Transferencia en Blockchain <i class="fa-solid fa-network-wired"></i>
+                </button>
+            </div>
+
+        </section>
+
+        <aside class="checkout-box" style="height:fit-content;">
+            <h3 style="margin-bottom: 20px; border-bottom:1px solid var(--borde); padding-bottom:10px;">Resumen de Compra</h3>
+            <div id="checkoutProductos">
+                </div>
+            <div style="border-top:1px solid var(--borde); margin-top:20px; padding-top:15px;">
+                <div class="resumen-item">
+                    <span>Subtotal</span>
+                    <span id="subtotalCheckout">$0.00</span>
+                </div>
+                <div class="resumen-item">
+                    <span>Envío (Express)</span>
+                    <span style="color:#10b981; font-weight:600;">Gratis</span>
+                </div>
+                <div class="resumen-item" style="color:white; font-weight:700; font-size:1.2rem; margin-top:15px;">
+                    <span>Total a Pagar</span>
+                    <span id="totalCheckout" class="precio">$0.00</span>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <footer class="footer">
+        <p>&copy; 2026 TechZone Marketplace. Conexión cifrada AES-256.</p>
+    </footer>
+
+    <script>
+        // Función interactiva para cambiar entre Tarjeta o Crypto
+        function cambiarMetodo(metodo) {
+            document.querySelectorAll('.form-metodo').forEach(form => form.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if(metodo === 'tarjeta') {
+                document.getElementById('form-tarjeta').classList.add('active');
+                event.currentTarget.classList.add('active');
+            } else {
+                document.getElementById('form-crypto').classList.add('active');
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        // Simulación de respuesta Toast idéntica al sistema global
+        function lanzarAviso(msg, icono = 'fa-circle-check') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.innerHTML = `<i class="fa-solid ${icono}" style="color:var(--accent); font-size:1.2rem;"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 4000);
+        }
+
+        // Respuestas a los envíos de formulario
+        function procesarPagoFinal(e) {
+            e.preventDefault();
+            lanzarAviso('💳 Validando credenciales bancarias con el procesador...', 'fa-spinner fa-spin');
+            setTimeout(() => {
+                lanzarAviso('🎉 ¡Pago Exitoso! Tu pedido va en camino. Redirigiendo...', 'fa-circle-check');
+                localStorage.removeItem('carrito'); // Limpieza
+                setTimeout(() => { window.location.href = "index.html"; }, 2500);
+            }, 2000);
+        }
+
+        function procesarPagoFinalCrypto() {
+            lanzarAviso('⛓️ Rastreando transacciones entrantes en la Mempool...', 'fa-circle-notch fa-spin');
+            setTimeout(() => {
+                lanzarAviso('🚀 Bloque confirmado. Transferencia criptográfica recibida.', 'fa-circle-check');
+                localStorage.removeItem('carrito');
+                setTimeout(() => { window.location.href = "index.html"; }, 2500);
+            }, 2500);
+        }
+
+        // Carga de precios simulados de tu carrito para el resumen lateral
+        document.addEventListener('DOMContentLoaded', () => {
+            const prodCont = document.getElementById('checkoutProductos');
+            // Como simulación rápida para la demostración del video:
+            prodCont.innerHTML = `
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.9rem;">
+                    <span>1x Hardware Premium Component (Orden #TZ26)</span>
+                    <span style="font-weight:600;">$24,999.00</span>
+                </div>
+            `;
+            document.getElementById('subtotalCheckout').innerText = "$24,999.00";
+            document.getElementById('totalCheckout').innerText = "$24,999.00";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone Marketplace | Innovación a tu alcance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>TECHZONE <small>Marketplace</small></span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="mision.html">Misión</a>
+            <a href="vision.html">Visión</a>
+            <a href="calidad.html">Calidad</a>
+            <a href="tienda.html">Tienda</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacto.html">Contacto</a>
+            <button id="cartBtnNavbar" style="background:none; border:none; color:var(--texto-blanco); position:relative; cursor:pointer; font-size:1.2rem; margin-left:10px;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount" style="position:absolute; top:-10px; right:-10px; background:#ef4444; color:white; font-size:0.7rem; padding:2px 6px; border-radius:50%; font-weight:700;">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tecnología para el futuro, hoy</h1>
+            <p>Descubre el ecosistema de gadgets y hardware premium que transformará tu productividad y entorno gamer.</p>
+            <a href="tienda.html" class="btn-primary">Ver productos <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section class="slider-container">
+        <div class="slider">
+            <div class="slide active">
+                <img src="img/slider-laptop.jpg" alt="Laptops de Última Generación">
+                <div class="slide-caption">Setups de Alto Rendimiento</div>
+            </div>
+            <div class="slide">
+                <img src="img/slider-audifonos.jpg" alt="Audio de Alta Fidelidad">
+                <div class="slide-caption">Inmersión Acústica Premium</div>
+            </div>
+            <div class="slide">
+                <img src="img/slider-setup.jpg" alt="Accesorios y Periféricos">
+                <div class="slide-caption">Productividad sin Límites</div>
+            </div>
+        </div>
+        <button class="slider-btn prev" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="slider-btn next" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+    </section>
+
+    <section class="destacados">
+        <h2>Productos Destacados</h2>
+        <div class="productos-grid">
+            <div class="product-card">
+                <div class="badge">Nuevo</div>
+                <img src="img/producto-laptop.jpg" alt="Laptop Pro">
+                <h3>Laptop TechPro 15"</h3>
+                <p class="precio">$24,999.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+            <div class="product-card">
+                <img src="img/producto-audifonos.jpg" alt="Audífonos ANC">
+                <h3>Audífonos ZoneBeat Wireless</h3>
+                <p class="precio">$3,499.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="valoraciones">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="testimonios-container">
+            <div class="testimonio-box">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"La atención del equipo y la velocidad de entrega del gadget que compré fue impecable. Totalmente recomendados."</p>
+                <h4>- Carlos R. (Desarrollador)</h4>
+            </div>
+        </div>
+    </section>
+
+    <section style="max-width: 800px; margin: 40px auto; padding: 0 20px; text-align: center;">
+    <h3 style="margin-bottom: 20px;">Conoce Nuestra Infraestructura Tecnológica</h3>
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; border: 1px solid var(--borde);">
+        <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+            src="https://youtu.be/j3GvNhc0gHk?si=6JWTv19ZCMtCiax_
+            sandbox="allow-scripts allow-same-origin allow-presentation"
+            title="TechZone Promo" allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://whatsapp.com" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 TechZone Marketplace. Proyecto académico integrado bajo metodología Scrum.</p>
+    </footer>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-button" id="chatBtn">
+            <i class="fa-solid fa-comments"></i> <span>¿Ayuda?</span>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>Soporte TechZone</h4>
+                <button id="closeChat">&times;</button>
+            </div>
+            <div class="chat-body">
+                <p class="msg-bot">🤖 ¡Hola! ¿En qué puedo ayudarte hoy con tu setup?</p>
+            </div>
+            <div class="chat-footer">
+                <input type="text" placeholder="Escribe un mensaje..." disabled>
+                <button disabled><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3><i class="fa-solid fa-basket-shopping"></i> Tu Carrito</h3>
+                <button id="closeCartModal">&times;</button>
+            </div>
+            <div class="cart-modal-body" id="cartModalBody">
+                <p style="color:var(--texto-mutado); text-align:center;">Tu carrito está vacío.</p>
+            </div>
+            <div class="cart-modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700;">
+                    <span>Total:</span>
+                    <span id="cartTotal" class="precio">$0.00</span>
+                </div>
+                <button class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;" onclick="simularPago()">
+                    Proceder al Pago <i class="fa-solid fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

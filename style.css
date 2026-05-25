@@ -1,0 +1,713 @@
+/* ==========================================================================
+   ESTILOS GENERALES Y VARIABLES (Paleta Dark Tech)
+   ========================================================================== */
+:root {
+    --bg-principal: #0f172a;    /* Azul oscuro profundo */
+    --bg-secundario: #111827;   /* Negro suave para tarjetas y secciones */
+    --accent: #2563eb;          /* Azul brillante para botones y enlaces */
+    --accent-hover: #1d4ed8;    /* Azul más oscuro para estados hover */
+    --texto-blanco: #ffffff;
+    --texto-mutado: #94a3b8;    /* Gris claro para textos secundarios */
+    --borde: #334155;           /* Gris azulado para bordes sutiles */
+    --oro: #fbbf24;             /* Color para las estrellas de valoración */
+    --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente);
+    background-color: var(--bg-principal);
+    color: var(--texto-blanco);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   NAVBAR COMPLETO Y RESPONSIVE
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: var(--bg-secundario);
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo i {
+    color: var(--accent);
+    font-size: 1.6rem;
+}
+
+.logo small {
+    font-size: 0.8rem;
+    color: var(--texto-mutado);
+    display: block;
+    font-weight: 400;
+    margin-top: -4px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-menu a {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--texto-mutado);
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--texto-blanco);
+    border-bottom: 2px solid var(--accent);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--texto-blanco);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(17,24,39,0.8) 100%);
+    padding: 0 20px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--texto-mutado);
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--accent);
+    color: var(--texto-blanco);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SLIDER DE IMÁGENES
+   ========================================================================== */
+.slider-container {
+    position: relative;
+    max-width: 1100px;
+    height: 400px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+}
+
+.slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    color: var(--texto-blanco);
+    padding: 30px 20px 20px 20px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(17, 24, 39, 0.8);
+    border: 1px solid var(--borde);
+    color: var(--texto-blanco);
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.slider-btn:hover {
+    background: var(--accent);
+}
+
+.slider-btn.prev { left: 20px; }
+.slider-btn.next { right: 20px; }
+
+/* ==========================================================================
+   GRID DE PRODUCTOS Y CARDS (TIENDA Y HOME)
+   ========================================================================== */
+.destacados, .tienda-seccion {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.destacados h2, .tienda-seccion h2, .valoraciones h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--bg-secundario);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    background-color: var(--bg-principal);
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #ef4444;
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    z-index: 5;
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.precio {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.stars {
+    color: var(--oro);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.btn-card {
+    background-color: transparent;
+    color: var(--texto-blanco);
+    border: 1px solid var(--accent);
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+}
+
+.btn-card:hover {
+    background-color: var(--accent);
+}
+
+/* ==========================================================================
+   VALORACIONES / TESTIMONIALES
+   ========================================================================== */
+.valoraciones {
+    background-color: var(--bg-secundario);
+    padding: 60px 20px;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+.testimonios-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.testimonio-box {
+    text-align: center;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.testimonio-box p {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--texto-mutado);
+    margin: 15px 0;
+}
+
+/* ==========================================================================
+   SECCIONES INSTITUCIONALES (NOSOTROS, MISION, VISION, CALIDAD)
+   ========================================================================== */
+.contenido-institucional {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: var(--bg-secundario);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+.contenido-institucional h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--accent);
+    padding-left: 15px;
+}
+
+.contenido-institucional p {
+    color: var(--texto-mutado);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   FAQ Y CHAT SIMULADO
+   ========================================================================== */
+.faq-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.faq-item {
+    background-color: var(--bg-secundario);
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    margin-bottom: 15px;
+    padding: 20px;
+}
+
+.faq-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.faq-item p {
+    color: var(--texto-mutado);
+}
+
+/* Chat flotante */
+.chat-widget {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 2000;
+}
+
+.chat-button {
+    background-color: var(--accent);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+}
+
+.chat-window {
+    display: none;
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    width: 300px;
+    background-color: var(--bg-secundario);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.chat-header {
+    background-color: var(--accent);
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.chat-body {
+    padding: 15px;
+    height: 180px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+.msg-bot {
+    background-color: var(--bg-principal);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border-bottom-left-radius: 0;
+    margin-bottom: 10px;
+}
+
+.chat-footer {
+    display: flex;
+    border-top: 1px solid var(--borde);
+    padding: 10px;
+}
+
+.chat-footer input {
+    flex: 1;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde);
+    color: white;
+    padding: 6px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   FORMULARIO DE CONTACTO Y UBICACIÓN
+   ========================================================================== */
+.contacto-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.form-contacto {
+    background-color: var(--bg-secundario);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde);
+    color: white;
+    border-radius: 6px;
+    font-family: var(--fuente);
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: none;
+}
+
+.mapa-container {
+    background-color: var(--bg-secundario);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+}
+
+.mapa-fake {
+    height: 300px;
+    background-color: #1e293b;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto-mutado);
+    text-align: center;
+    padding: 20px;
+    border: 1px dashed var(--accent);
+}
+
+.mapa-fake i {
+    font-size: 3rem;
+    color: #ef4444;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   FOOTER Y REDES SOCIALES
+   ========================================================================== */
+.footer {
+    background-color: var(--bg-secundario);
+    border-top: 1px solid var(--borde);
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 80px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    color: var(--texto-mutado);
+    transition: color 0.3s, transform 0.2s;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+    transform: scale(1.2);
+}
+
+.footer p {
+    font-size: 0.9rem;
+    color: var(--texto-mutado);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVE DESIGN)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-secundario);
+        border-bottom: 1px solid var(--borde);
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .slider-container {
+        height: 250px;
+    }
+
+    .contacto-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================================================
+   ALERTAS TOAST Y MODAL DEL CARRITO (Premium UI)
+   ========================================================================== */
+.toast-notification {
+    background-color: var(--bg-secundario);
+    border-left: 4px solid var(--accent);
+    border-top: 1px solid var(--borde);
+    border-right: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto-blanco);
+    padding: 16px 20px;
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Modal del Carrito */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2500;
+}
+
+.cart-modal-content {
+    background-color: var(--bg-secundario);
+    border-left: 1px solid var(--borde);
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+    animation: slideLeft 0.3s ease forwards;
+}
+
+@keyframes slideLeft {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.cart-modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--borde);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-modal-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.cart-modal-body {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--borde);
+}
+
+.cart-modal-footer {
+    padding: 20px;
+    border-top: 1px solid var(--borde);
+    background-color: var(--bg-principal);
+}

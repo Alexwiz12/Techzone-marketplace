@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiendita Virtual | TechZone Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>TECHZONE <small>Marketplace</small></span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="mision.html">Misión</a>
+            <a href="vision.html">Visión</a>
+            <a href="calidad.html">Calidad</a>
+            <a href="tienda.html">Tienda</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacto.html">Contacto</a>
+            <button id="cartBtnNavbar" style="background:none; border:none; color:var(--texto-blanco); position:relative; cursor:pointer; font-size:1.2rem; margin-left:10px;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount" style="position:absolute; top:-10px; right:-10px; background:#ef4444; color:white; font-size:0.7rem; padding:2px 6px; border-radius:50%; font-weight:700;">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="tienda-seccion">
+        <h2>Catálogo de Hardware y Dispositivos Premium</h2>
+        <p style="text-align:center; color:var(--texto-mutado); margin-bottom:40px;">Explora nuestra selección completa de hardware de vanguardia (Prototipo Comercial Interactivo).</p>
+
+        <div class="productos-grid">
+            
+            <div class="product-card">
+                <div class="badge">Nuevo</div>
+                <img src="img/prod-1.jpg" alt="Laptop Gamer X">
+                <h3>Laptop TechPro Nitro 15"</h3>
+                <p class="precio">$24,999.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-2.jpg" alt="Audífonos ANC">
+                <h3>ZoneBeat Wireless ANC</h3>
+                <p class="precio">$3,499.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-3.jpg" alt="Smartwatch Sport">
+                <h3>Smartwatch TechChronos Pro</h3>
+                <p class="precio">$4,200.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-4.jpg" alt="Teclado Mecánico">
+                <h3>Teclado Mecánico CyberClick RGB</h3>
+                <p class="precio">$1,850.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-5.jpg" alt="Mouse Gamer">
+                <h3>Mouse Ergonómico Precision X</h3>
+                <p class="precio">$950.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <div class="badge">Oferta</div>
+                <img src="img/prod-6.jpg" alt="Monitor 4K">
+                <h3>Monitor UltraWide 34" 4K</h3>
+                <p class="precio">$11,400.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-7.jpg" alt="Micrófono Streamer">
+                <h3>Micrófono Vocal TechStreamer</h3>
+                <p class="precio">$2,100.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-8.jpg" alt="Cámara Web">
+                <h3>Cámara Web ZoneCam 1080p</h3>
+                <p class="precio">$1,350.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-9.jpg" alt="Disco SSD">
+                <h3>Disco Duro Externo SSD 2TB</h3>
+                <p class="precio">$3,100.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-10.jpg" alt="Tarjeta Gráfica">
+                <h3>GPU TechCore RTX Pro</h3>
+                <p class="precio">$14,800.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-11.jpg" alt="Memoria RAM">
+                <h3>Módulo RAM Fury Tech 16GB</h3>
+                <p class="precio">$1,250.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <div class="badge">Top Ventas</div>
+                <img src="img/prod-12.jpg" alt="Procesador">
+                <h3>Procesador TechIntel Core X9</h3>
+                <p class="precio">$8,900.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-13.jpg" alt="Gabinete PC">
+                <h3>Gabinete Armor Tech Tempered</h3>
+                <p class="precio">$2,400.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-14.jpg" alt="Silla Gamer">
+                <h3>Silla Ergonómica ZoneThrone</h3>
+                <p class="precio">$5,600.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-15.jpg" alt="Fuente de Poder">
+                <h3>Fuente Modular Gold 750W</h3>
+                <p class="precio">$2,150.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-16.jpg" alt="Enfriamiento Líquido">
+                <h3>Cooler Líquido FrostByte RGB</h3>
+                <p class="precio">$3,200.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-17.jpg" alt="Router Wi-Fi">
+                <h3>Router Mesh Quantum Wi-Fi 6</h3>
+                <p class="precio">$4,850.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-18.jpg" alt="Hub USB-C">
+                <h3>Hub Multipuerto TechConnect 8-in-1</h3>
+                <p class="precio">$890.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <div class="badge">Nuevo</div>
+                <img src="img/prod-19.jpg" alt="Tableta Digital">
+                <h3>Tableta de Dibujo ZoneCanvas Pro</h3>
+                <p class="precio">$6,100.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+            <div class="product-card">
+                <img src="img/prod-20.jpg" alt="Soporte Monitor">
+                <h3>Soporte de Brazo Hidráulico Flex</h3>
+                <p class="precio">$1,699.00</p>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <button class="btn-card" onclick="agregarSimulado()">Agregar al carrito</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-button" id="chatBtn">
+            <i class="fa-solid fa-comments"></i> <span>¿Ayuda?</span>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>Soporte TechZone</h4>
+                <button id="closeChat">&times;</button>
+            </div>
+            <div class="chat-body">
+                <p class="msg-bot">🤖 ¡Hola! ¿En qué puedo ayudarte hoy con tu catálogo de hardware?</p>
+            </div>
+            <div class="chat-footer">
+                <input type="text" placeholder="Escribe un mensaje..." disabled>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 TechZone Marketplace. Proyecto académico integrado bajo metodología Scrum.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3><i class="fa-solid fa-basket-shopping"></i> Tu Carrito</h3>
+                <button id="closeCartModal">&times;</button>
+            </div>
+            <div class="cart-modal-body" id="cartModalBody">
+                <p style="color:var(--texto-mutado); text-align:center;">Tu carrito está vacío.</p>
+            </div>
+            <div class="cart-modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700;">
+                    <span>Total:</span>
+                    <span id="cartTotal" class="precio">$0.00</span>
+                </div>
+                <button class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;" onclick="simularPago()">
+                    Proceder al Pago <i class="fa-solid fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
